@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MotoCare — Motorcycle Maintenance Tracker</title>
+    <meta
+      name="description"
+      content="MotoCare membantu Anda mencatat riwayat servis, memantau odometer, mengatur pengingat perawatan motor, dan menganalisis pengeluaran perawatan."
+    />
+    <meta property="og:title" content="MotoCare — Motorcycle Maintenance Tracker" />
+    <meta
+      property="og:description"
+      content="MotoCare membantu Anda mencatat riwayat servis, memantau odometer, mengatur pengingat perawatan motor, dan menganalisis pengeluaran perawatan."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#081120" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Splash Screen (1.5s animated intro) -->
+    <div id="splash-screen" class="splash-screen" role="status" aria-label="Memuat MotoCare">
+      <div class="splash-content">
+        <div class="splash-logo-wrap" aria-hidden="true">
+          <svg class="splash-logo-svg" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M18 66 A 36 36 0 1 1 78 66"
+              stroke="#1C2842"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <path
+              class="splash-arc-glow"
+              d="M18 66 A 36 36 0 1 1 78 66"
+              stroke="#00E5FF"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M48 16V22M24 30L28 34M72 30L68 34M16 52H22M80 52H74"
+              stroke="#00E5FF"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              opacity="0.7"
+            />
+            <path
+              d="M25 60 L36 55 L42 57 H54 L60 55 L71 60"
+              stroke="#F8FAFC"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="48" cy="57" r="4.5" fill="#00E5FF" />
+            <path d="M48 57 L63 36" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h1 class="splash-title">MotoCare</h1>
+        <p class="splash-tagline">Your Motorcycle, Always in Good Condition.</p>
+      </div>
+    </div>
+
+    <!-- Desktop Widescreen App Shell (100% viewport width) -->
+    <div class="app-shell">
+      <!-- Responsive Backdrop for Mobile Sidebar Drawer -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Fixed Left Sidebar (240px) -->
+      <aside id="app-sidebar" class="sidebar" aria-label="Navigasi Utama">
+        <!-- Sidebar Top: MotoCare Logo -->
+        <div class="sidebar-brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 28 A 15 15 0 1 1 33 28" stroke="#1C2842" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M7 28 A 15 15 0 0 1 31 15" stroke="#00E5FF" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M11 26 L15.5 23.5 L18 24.5 H22 L24.5 23.5 L29 26" stroke="#F8FAFC" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="20" cy="24.5" r="2" fill="#00E5FF" />
+              <path d="M20 24.5 L27 16.5" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span class="brand-name">MotoCare</span>
+        </div>
+
+        <!-- Sidebar Middle: 4 Main Navigation Items -->
+        <nav class="sidebar-nav" aria-label="Menu Utama">
+          <button id="nav-dashboard" type="button" class="nav-item active" data-tab="dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1.5" />
+              <rect x="14" y="3" width="7" height="5" rx="1.5" />
+              <rect x="14" y="12" width="7" height="9" rx="1.5" />
+              <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button id="nav-history" type="button" class="nav-item" data-tab="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span>History</span>
+          </button>
+
+          <button id="nav-reminder" type="button" class="nav-item" data-tab="reminder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span>Reminder</span>
+            <span id="sidebar-reminder-count" class="nav-badge" hidden>0</span>
+          </button>
+
+          <button id="nav-expenses" type="button" class="nav-item" data-tab="expenses">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true">
+              <path d="M18 20V10" />
+              <path d="M12 20V4" />
+              <path d="M6 20v-6" />
+            </svg>
+            <span>Expenses</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Bottom: Active Motor Info & Reset Demo -->
+        <div class="sidebar-footer">
+          <div id="sidebar-motor-info" class="sidebar-motor-card" aria-label="Motor Aktif"></div>
+          <button id="btn-sidebar-reset" type="button" class="btn-reset-demo sidebar-reset-btn">
+            Reset Data Demo
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Right Workspace -->
+      <div class="workspace">
+        <!-- Mobile / Compact Top Bar (hidden on desktop >= 900px) -->
+        <header class="mobile-topbar">
+          <button id="btn-menu-toggle" type="button" class="icon-btn" aria-label="Buka menu navigasi" aria-controls="app-sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="21" height="21">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+          <span class="mobile-brand-name">MotoCare</span>
+          <button id="btn-mobile-reset" type="button" class="btn btn-ghost btn-sm">Reset</button>
+        </header>
+
+        <!-- Subtle Automotive Rider Watermark SVG at Lower Right Background -->
+        <div class="bg-watermark" aria-hidden="true">
+          <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#00E5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="82" cy="134" r="32" />
+              <circle cx="82" cy="134" r="18" />
+              <circle cx="272" cy="134" r="32" />
+              <circle cx="272" cy="134" r="18" />
+              <path d="M82 134 L145 128 L195 92 L242 96 L272 134" />
+              <path d="M126 116 L166 130 L198 130" />
+              <path d="M62 118 L112 128" />
+              <path d="M132 95 C148 92, 165 86, 195 76 C214 70, 232 76, 240 88 L272 134" />
+              <path d="M225 66 L244 84" />
+              <path d="M214 66 H232" />
+              <circle cx="176" cy="40" r="14" />
+              <path d="M168 56 C158 64, 152 78, 154 90 L182 94 L196 78 L220 68" />
+              <path d="M158 90 L166 114 L158 130" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Scrollable Tab Content Area -->
+        <main id="app-main" class="app-main">
+          <!-- TAB 1: DASHBOARD -->
+          <section id="tab-dashboard" class="tab-panel active" aria-labelledby="nav-dashboard">
+            <header class="page-header">
+              <div>
+                <h1 class="page-title">Dashboard Perawatan</h1>
+                <p class="page-subtitle">Halo, Rider! Pantau kondisi dan jadwal servis motor aktif Anda.</p>
+              </div>
+              <div class="header-actions">
+                <button id="btn-header-reset" type="button" class="btn btn-ghost btn-sm" title="Reset Data Demo">
+                  Reset Data Demo
+                </button>
+                <button id="btn-dashboard-add-service" type="button" class="btn btn-primary btn-sm">
+                  + Catat Servis
+                </button>
+              </div>
+            </header>
+
+            <!-- Row 1: 3 Equal KPI Cards -->
+            <div id="dashboard-stats-grid" class="kpi-grid-3"></div>
+
+            <!-- Row 2: 2-Column Main Grid (Left: Active Motor & Odometer | Right: Reminders & Recent History) -->
+            <div class="dashboard-split-grid">
+              <!-- Left Column: Multi-Motor Controls & Active Motor Card -->
+              <div class="dashboard-col-left">
+                <div class="motor-toolbar">
+                  <div class="select-wrap">
+                    <label for="active-motor-select" class="sr-only">Pilih Motor Aktif</label>
+                    <select id="active-motor-select" class="input-control select-control" aria-label="Pilih Motor Aktif"></select>
+                  </div>
+                  <div class="motor-toolbar-actions">
+                    <button id="btn-add-motor" type="button" class="btn btn-primary btn-sm">+ Motor</button>
+                    <button id="btn-edit-motor" type="button" class="btn btn-secondary btn-sm">Edit / Hapus</button>
+                  </div>
+                </div>
+
+                <article id="active-motor-card" class="hero-card" aria-label="Ringkasan Motor Aktif"></article>
+              </div>
+
+              <!-- Right Column: Attention Reminders + Recent History -->
+              <div class="dashboard-col-right">
+                <section class="panel-card" aria-label="Pengingat Perlu Perhatian">
+                  <div class="section-head">
+                    <h2 class="section-title">Perlu Perhatian</h2>
+                    <button id="btn-goto-reminders" type="button" class="text-link">Lihat Semua</button>
+                  </div>
+                  <div id="dashboard-attention-list" class="stack-list"></div>
+                </section>
+
+                <section class="panel-card" aria-label="Riwayat Servis Terbaru">
+                  <div class="section-head">
+                    <h2 class="section-title">Riwayat Terbaru</h2>
+                    <button id="btn-goto-history" type="button" class="text-link">Lihat Semua</button>
+                  </div>
+                  <div id="dashboard-recent-history" class="compact-list"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: HISTORY -->
+          <section id="tab-history" class="tab-panel" aria-labelledby="nav-history" hidden>
+            <header class="page-header">
+              <div>
+                <h1 class="page-title">Riwayat Servis</h1>
+                <p class="page-subtitle" id="history-motor-subtitle"></p>
+              </div>
+              <div class="header-actions">
+                <button id="btn-add-service" type="button" class="btn btn-primary btn-sm">+ Catat Servis</button>
+              </div>
+            </header>
+
+            <!-- Horizontal Filter Bar -->
+            <div class="filter-bar-horizontal">
+              <div class="filter-search-wrap">
+                <label for="history-search-input" class="sr-only">Cari riwayat servis</label>
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="history-search-input"
+                  type="search"
+                  class="input-control search-input"
+                  placeholder="Cari kategori atau catatan servis..."
+                />
+              </div>
+              <div class="filter-field">
+                <label for="history-filter-category" class="sr-only">Filter Kategori</label>
+                <select id="history-filter-category" class="input-control select-control" aria-label="Filter Kategori Servis"></select>
+              </div>
+              <div class="filter-field">
+                <label for="history-sort-by" class="sr-only">Urutkan Riwayat</label>
+                <select id="history-sort-by" class="input-control select-control" aria-label="Urutkan Riwayat Servis">
+                  <option value="newest">Terbaru</option>
+                  <option value="oldest">Terlama</option>
+                  <option value="highest_cost">Biaya Tertinggi</option>
+                </select>
+              </div>
+              <div id="history-result-summary" class="filter-summary tabular"></div>
+            </div>
+
+            <!-- Wide History Data Table -->
+            <div id="history-table-container" class="surface-card table-card"></div>
+          </section>
+
+          <!-- TAB 3: REMINDER -->
+          <section id="tab-reminder" class="tab-panel" aria-labelledby="nav-reminder" hidden>
+            <header class="page-header">
+              <div>
+                <h1 class="page-title">Pengingat Servis</h1>
+                <p class="page-subtitle" id="reminder-motor-subtitle"></p>
+              </div>
+              <div class="header-actions">
+                <button
+                  id="btn-trigger-notif"
+                  type="button"
+                  class="icon-btn-bell"
+                  aria-label="Cek Notifikasi Pengingat Servis"
+                  title="Simulasi Notifikasi Pengingat"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                  <span id="bell-alert-count" class="bell-count" hidden>0</span>
+                </button>
+                <button id="btn-seed-presets" type="button" class="btn btn-secondary btn-sm">Isi Preset Standar</button>
+                <button id="btn-add-reminder" type="button" class="btn btn-primary btn-sm">+ Pengingat</button>
+              </div>
+            </header>
+
+            <!-- 2-3 Column Reminder Cards Grid -->
+            <div id="reminder-list" class="reminder-grid"></div>
+          </section>
+
+          <!-- TAB 4: EXPENSES -->
+          <section id="tab-expenses" class="tab-panel" aria-labelledby="nav-expenses" hidden>
+            <header class="page-header">
+              <div>
+                <h1 class="page-title">Analisis Pengeluaran</h1>
+                <p class="page-subtitle" id="expenses-motor-subtitle"></p>
+              </div>
+            </header>
+
+            <!-- Row 1: 3 KPI Cards -->
+            <div id="expenses-stats-grid" class="kpi-grid-3"></div>
+
+            <!-- Row 2: 2/3 Left Canvas Bar Chart | 1/3 Right Category Breakdown -->
+            <div class="expenses-split-grid">
+              <!-- Left (2/3): HTML5 Canvas Bar Chart -->
+              <section class="surface-card chart-card" aria-label="Tren Pengeluaran 6 Bulan Terakhir">
+                <div class="chart-header">
+                  <div>
+                    <h2 class="section-title">Tren 6 Bulan Terakhir (Jul–Des 2026)</h2>
+                    <p class="chart-caption" id="chart-hover-info">Arahkan kursor atau klik batang untuk detail bulan</p>
+                  </div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="expenses-canvas" aria-label="Grafik batang pengeluaran 6 bulan terakhir"></canvas>
+                </div>
+              </section>
+
+              <!-- Right (1/3): Category Breakdown + Period Filter -->
+              <section class="surface-card category-card" aria-label="Rincian per Kategori">
+                <div class="section-head">
+                  <h2 class="section-title">Rincian per Kategori</h2>
+                </div>
+
+                <div class="segmented-control" role="group" aria-label="Filter Periode Pengeluaran">
+                  <button type="button" class="seg-btn active" data-period="all">Semua</button>
+                  <button type="button" class="seg-btn" data-period="month">Bulan Ini</button>
+                  <button type="button" class="seg-btn" data-period="custom">Tanggal</button>
+                </div>
+
+                <div id="custom-date-range" class="date-range-row" hidden>
+                  <div class="date-input-group">
+                    <label for="expense-start-date">Dari</label>
+                    <input id="expense-start-date" type="date" class="input-control" />
+                  </div>
+                  <div class="date-input-group">
+                    <label for="expense-end-date">Sampai</label>
+                    <input id="expense-end-date" type="date" class="input-control" />
+                  </div>
+                </div>
+
+                <div id="expenses-category-list" class="category-breakdown"></div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Reusable Modal Backdrop & Container -->
+    <div id="modal-overlay" class="modal-overlay" hidden aria-hidden="true">
+      <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title">Modal</h2>
+          <button id="modal-close-btn" type="button" class="modal-close-btn" aria-label="Tutup modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" width="20" height="20">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/src/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "MotoCare",
+  "description": "Motorcycle Maintenance Tracker — catat servis, pantau odometer, pengingat perawatan otomatis, dan analisis pengeluaran motor Anda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
